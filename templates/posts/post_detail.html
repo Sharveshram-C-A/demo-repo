@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} · Ink & Ideas{% endblock %}
+{% block content %}
+<article class="article">
+  <a class="back-link" href="{% url 'post_list' %}">← All stories</a>
+  <p class="eyebrow article-kicker">A COMMUNITY STORY</p>
+  <h1>{{ post.title }}</h1>
+  <div class="article-meta">By <strong>{{ post.author.username }}</strong> <span>·</span> {{ post.created_at|date:"F d, Y" }}</div>
+  <div class="article-body">{{ post.content|linebreaks }}</div>
+  {% if user.is_authenticated and post.author_id == user.id or user.is_staff %}
+    <form method="post" action="{% url 'post_delete' post.slug %}" onsubmit="return confirm('Delete this post permanently?');">
+      {% csrf_token %}<button class="button button-danger" type="submit">Delete this post</button>
+    </form>
+  {% endif %}
+</article>
+{% endblock %}

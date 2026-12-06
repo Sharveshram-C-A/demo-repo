@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Explore · Ink & Ideas{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">A LITTLE SPACE FOR BIG IDEAS</p>
+  <h1>Stories worth<br><em>sharing.</em></h1>
+  <p class="hero-copy">Discover perspectives, ideas, and notes from our community.</p>
+  {% if user.is_authenticated %}<a class="button" href="{% url 'post_create' %}">Write your first story <span>↗</span></a>
+  {% else %}<a class="button" href="{% url 'signup' %}">Join the conversation <span>↗</span></a>{% endif %}
+</section>
+<section class="section-heading"><div><p class="eyebrow">THE LATEST</p><h2>Recent stories</h2></div><span class="count">{{ posts|length }} post{{ posts|length|pluralize }}</span></section>
+{% if posts %}
+  <div class="post-grid">
+    {% for post in posts %}
+      <article class="post-card">
+        <div class="card-meta"><span class="dot"></span> {{ post.created_at|date:"M d, Y" }} <span>·</span> by {{ post.author.username }}</div>
+        <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+        <p>{{ post.content|truncatewords:28 }}</p>
+        <a class="read-more" href="{{ post.get_absolute_url }}">Read story <span>→</span></a>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state"><div class="empty-icon">✳</div><h3>It's quiet in here.</h3><p>Be the first to share an idea with the community.</p><a class="button" href="{% url 'signup' %}">Get started</a></div>
+{% endif %}
+{% endblock %}

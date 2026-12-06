@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Write a story · Ink & Ideas{% endblock %}
+{% block content %}
+<div class="form-shell">
+  <a class="back-link" href="{% url 'post_list' %}">← Back to stories</a>
+  <p class="eyebrow">YOUR VOICE MATTERS</p><h1>Write a story.</h1>
+  <p class="form-intro">Put your thoughts into words. Your post will be visible to everyone.</p>
+  <form method="post" class="form-card">
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+        {% if field.help_text %}<small>{{ field.help_text|safe }}</small>{% endif %}
+        {% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}
+      </div>
+    {% endfor %}
+    <button class="button" type="submit">Publish story <span>↗</span></button>
+  </form>
+</div>
+{% endblock %}
